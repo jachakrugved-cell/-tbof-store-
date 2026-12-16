@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e2d">
+  <title>Two Brothers India Farms</title>
+  <meta name="description" content="Pure, farm-direct Indian pantry staples from Two Brothers India Farms.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/app.css?v=1">
+</head>
+<body>
+  <div class="announce" id="announce"><span>Farm-fresh essentials, delivered across India</span></div>
+  <header class="topbar">
+    <button class="icon menu" id="menuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="#" aria-label="Two Brothers India Farms home">
+      <b>TWO BROTHERS</b><span>India Farms</span>
+    </a>
+    <nav class="navlinks" id="navLinks" aria-label="Main navigation"></nav>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Search the harvest" aria-label="Search products">
+      <button type="submit" aria-label="Submit search">⌕</button>
+    </form>
+    <button class="icon wish" id="wishBtn" aria-label="Wishlist" onclick="goAccount()">♡ <span id="wishCount">0</span></button>
+    <button class="icon cart" id="cartBtn" aria-label="Shopping cart">Bag <span id="cartCount">0</span></button>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="menuDrawer" aria-label="Navigation menu">
+    <div class="drawer-head"><b>Menu</b><button data-close aria-label="Close">×</button></div>
+    <div id="catGrid" class="cat-grid"></div>
+    <button class="drawer-link" id="menuAccount" onclick="openAuth()">Account</button>
+  </aside>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><b>Your bag</b><button data-close aria-label="Close">×</button></div>
+    <div id="cartBody" class="cart-body"></div>
+    <div id="cartFoot" class="cart-foot"></div>
+  </aside>
+  <aside class="sheet" id="filterSheet" aria-label="Product filters"><div id="filterBody"></div></aside>
+  <aside class="sheet" id="sortSheet" aria-label="Sort products"><div id="sortBody"></div></aside>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <a class="brand light" href="#"><b>TWO BROTHERS</b><span>India Farms</span></a>
+      <div><b>Shop</b><div id="footCats"></div></div>
+      <div><b>Information</b><a href="#/page/about">Our story</a><a href="#/page/contact">Contact</a><a href="#/page/faq">FAQ</a></div>
+      <div><b>From the farm</b><p>Pure ingredients, honest processes and food made for everyday wellness.</p></div>
+    </div>
+    <div class="footline"><span>© 2026 Two Brothers India Farms</span><span id="stamp"></span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js?v=1"></script>
+</body>
+</html>
