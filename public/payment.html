@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UPI Payment</title><link rel="stylesheet" href="/assets/app.css"></head>
+<body class="payment-page">
+  <main class="payment-card">
+    <a class="brand" href="/"><span class="brand-mark">TB</span><span><strong>Two Brothers</strong><small>India Farms</small></span></a>
+    <p class="eyebrow">SECURE PAYMENT</p>
+    <h1>Complete your UPI payment</h1>
+    <div class="qr-placeholder">UPI</div>
+    <p>Pay to <strong>twobrothersindia@upi</strong></p>
+    <p>Order: <strong id="orderName"></strong></p>
+    <label>12-digit UTR<input id="utr" inputmode="numeric" maxlength="12" placeholder="412345678901"></label>
+    <button class="primary-button" id="confirmPayment">Confirm payment</button>
+  </main>
+  <script>
+    const order = new URLSearchParams(location.search).get("order");
+    document.querySelector("#orderName").textContent = order || "";
+    document.querySelector("#confirmPayment").addEventListener("click", () => {
+      const utr = document.querySelector("#utr").value;
+      if (!/^\d{12}$/.test(utr)) return alert("Enter a valid 12-digit UTR");
+      alert("Demo payment confirmed: " + utr);
+      location.href = "/";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Two Brothers India Farms</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/admin.css?v=1">
+</head>
+<body>
+
+<!-- login -->
+<div id="login" class="login-wrap hide">
+  <div class="login-card">
+    <div class="brand"><b>TWO BROTHERS</b><span>India Farms · Admin</span></div>
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" placeholder="admin@twobrothersindia.com"></div>
+      <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+      <div class="small" id="loginErr" style="color:#C0392B;text-align:center;margin-top:8px;min-height:16px"></div>
+    </form>
+    <div class="small muted" style="margin-top:14px;text-align:center">
+      Seeded admin: <b>admin@twobrothersindia.com</b> / <b>Admin@12345</b><br>Change it before going live.
+    </div>
+    <div class="small" style="margin-top:10px;text-align:center"><a href="/" style="text-decoration:underline">← Back to store</a></div>
+  </div>
+</div>
+
+<!-- app -->
+<div id="shell" class="shell hide">
+  <aside class="side">
+    <div class="brand"><b>TWO BROTHERS</b><span>Admin console</span></div>
+    <a class="nav" data-view="dashboard" href="#dashboard">Dashboard</a>
+    <a class="nav" data-view="products" href="#products">Products</a>
+    <a class="nav" data-view="orders" href="#orders">Orders</a>
+    <a class="nav" data-view="customers" href="#customers">Customers</a>
+    <a class="nav" data-view="coupons" href="#coupons">Coupons</a>
+    <a class="nav" data-view="emails" href="#emails">Emails</a>
+    <div class="sep">
+      <a class="nav" href="/" target="_blank">View store ↗</a>
+      <a class="nav" href="#logout" onclick="doLogout(event)">Sign out</a>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="who" id="pageSub"></div>
+      </div>
+      <div class="toolbar" id="pageActions"></div>
+    </div>
+    <div id="view"><div class="spin"></div></div>
+  </main>
+</div>
+
+<!-- product modal -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="pmTitle">Add product</h2>
+      <button class="close-x" onclick="closeProduct()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="p-id">
+
+      <div class="drop" id="drop">
+        <img id="p-preview" class="preview ph" alt="">
+        <div>
+          <b>Product photo</b>
+          <div class="hint">Drag a JPG / PNG / WEBP here, or click to choose. Max 5 MB. Shown on cards and the product page — if you leave it empty the store draws a pack illustration instead.</div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" type="button" onclick="document.getElementById('p-file').click()">Choose photo</button>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="clearPhoto()">Remove</button>
+            <span class="small muted" id="uploadState" style="align-self:center"></span>
+          </div>
+          <input type="file" id="p-file" accept="image/*" class="hide">
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:16px">
+        <div class="field full"><label for="p-name">Product name *</label><input id="p-name" placeholder="A2 Desi Cow Ghee - Bilona Method"></div>
+        <div class="field"><label for="p-slug">URL slug (auto if blank)</label><input id="p-slug" placeholder="a2-desi-cow-ghee"></div>
+        <div class="field"><label for="p-category">Category *</label><select id="p-category"></select></div>
+        <div class="field"><label for="p-price">Price (₹) *</label><input id="p-price" type="number" min="0" step="1" placeholder="1890"></div>
+        <div class="field"><label for="p-mrp">MRP (₹)</label><input id="p-mrp" type="number" min="0" step="1" placeholder="2150"></div>
+        <div class="field"><label for="p-weight">Default size / weight</label><input id="p-weight" placeholder="500 ml (Glass Jar)"></div>
+        <div class="field"><label for="p-stock">Stock</label><input id="p-stock" type="number" min="0" step="1" placeholder="60"></div>
+        <div class="field"><label for="p-badge">Badge</label>
+          <select id="p-badge"><option value="">None</option><option>Trending</option><option>New Launch</option><option>Winter Special</option><option>Sale</option><option>Bestseller</option></select>
+        </div>
+        <div class="field"><label for="p-tagline">One-line USP</label><input id="p-tagline" placeholder="Bilona-made | Glyphosate-free"></div>
+        <div class="field full"><label for="p-description">Description</label><textarea id="p-description" placeholder="Churned the bilona way from cultured curd…"></textarea></div>
+        <div class="field full"><label for="p-notes">Why it is different — one bullet per line</label><textarea id="p-notes"></textarea></div>
+        <div class="field"><label for="p-ingredients">Ingredients</label><input id="p-ingredients" placeholder="100% cow milk fat (A2, Desi Gir)"></div>
+        <div class="field"><label for="p-usage">How to use</label><input id="p-usage"></div>
+        <div class="field full"><label for="p-storage">Storage</label><input id="p-storage"></div>
+        <div class="field full"><label>Concerns</label>
+          <div id="p-concerns" style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>Sizes / variants</b>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="addVariantRow()">+ Add size</button>
+        </div>
+        <div class="vhead" style="display:grid;grid-template-columns:1.4fr .8fr .8fr .7fr auto;gap:6px;margin-top:8px">
+          <span>Label</span><span>Price</span><span>MRP</span><span>Stock</span><span></span>
+        </div>
+        <div id="variantRows"></div>
+        <div class="small muted" style="margin-top:6px">The first row is the default shown on cards. Leave empty to auto-create one size from the price above.</div>
+      </div>
+
+      <label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px">
+        <input type="checkbox" id="p-active" checked> Visible in the store
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeProduct()">Cancel</button>
+      <button class="btn btn-primary" id="pmSave" onclick="saveProduct()">Save product</button>
+    </div>
+  </div>
+</div>
+
+<!-- order modal -->
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="omTitle">
+  <div class="modal-card" style="max-width:680px">
+    <div class="modal-head"><h2 id="omTitle">Order</h2><button class="close-x" onclick="closeModal('orderModal')">&times;</button></div>
+    <div class="modal-body" id="omBody"></div>
+  </div>
+</div>
+
+<!-- email modal -->
+<div class="modal" id="emailModal" role="dialog" aria-modal="true">
+  <div class="modal-card" style="max-width:700px">
+    <div class="modal-head"><h2>Email preview</h2><button class="close-x" onclick="closeModal('emailModal')">&times;</button></div>
+    <div class="modal-body" id="emBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/admin.js?v=1"></script>
+</body>
+</html>
